@@ -31,6 +31,27 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+li,
+a,
+code,
+pre {
+  overflow-wrap: anywhere;
+}
+
+img,
+svg,
+canvas,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
 body.has-progress::before {
   content: "";
   position: fixed;
@@ -289,6 +310,7 @@ ul.modules a,
 ul.topics a {
   padding: 1.25rem 1.4rem !important;
   position: relative;
+  min-height: 44px;
 }
 
 ul.modules a::after,
@@ -417,6 +439,9 @@ nav.toc li a {
   margin-right: 0.5rem;
   color: var(--ink-soft) !important;
   transition: background-color 180ms ease, color 180ms ease, padding-left 180ms ease;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 nav.toc li a:hover,
@@ -462,6 +487,39 @@ code {
   max-width: min(100%, 78ch);
   padding: 1rem 1.1rem !important;
   border-radius: var(--radius-md) !important;
+}
+
+.page-longform table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+}
+
+.page-longform th,
+.page-longform td {
+  word-break: break-word;
+}
+
+.page-longform table th,
+.page-longform table td {
+  min-width: 7rem;
+}
+
+.page-longform [style*="max-width:600px"],
+.page-longform [style*="max-width:640px"],
+.page-longform [style*="max-width:680px"],
+.page-longform [style*="max-width:700px"] {
+  max-width: 100% !important;
+}
+
+.page-longform [style*="width:600px"],
+.page-longform [style*="width:640px"],
+.page-longform [style*="width:680px"],
+.page-longform [style*="width:700px"] {
+  width: 100% !important;
 }
 
 section.slide.title-slide {
@@ -658,8 +716,13 @@ section.slide::before {
     max-width: none;
   }
 
+  .page-cheatsheet header.topbar {
+    align-items: flex-start !important;
+  }
+
   /* Wide data tables: scroll inside their own box instead of overflowing the page */
-  table.dttable {
+  table.dttable,
+  .page-longform table {
     display: block;
     width: 100%;
     max-width: 100%;
@@ -669,15 +732,109 @@ section.slide::before {
   }
 
   table.dttable th,
-  table.dttable td {
+  table.dttable td,
+  .page-longform table th,
+  .page-longform table td {
     word-break: break-word;
   }
 
   /* Card and module/topic grids collapse to a single column on narrow screens */
   .cards,
   .page-library ul.modules,
-  .page-module-index ul.topics {
+  .page-module-index ul.topics,
+  .grid,
+  .star {
     grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 640px) {
+  header.topbar {
+    padding-left: 0.85rem !important;
+    padding-right: 0.85rem !important;
+  }
+
+  main,
+  .page-library main,
+  .page-module-index main {
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+  }
+
+  ul.modules li,
+  ul.topics li,
+  .card,
+  .star .step,
+  .hero-stat {
+    border-radius: 1rem !important;
+  }
+
+  ul.modules a,
+  ul.topics a {
+    padding: 1rem !important;
+  }
+
+  ul.modules a::after,
+  ul.topics a::after {
+    right: 0.9rem;
+    top: 0.9rem;
+  }
+
+  .hero-copy,
+  .hero-stat,
+  .anchors-strip,
+  .closing {
+    padding: 1rem !important;
+  }
+
+  .page-longform section.q h2,
+  .page-longform section.slide h2,
+  .page-longform .intro h2 {
+    max-width: none;
+    font-size: clamp(1.25rem, 6vw, 1.55rem) !important;
+  }
+
+  .page-cheatsheet header.topbar {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .page-cheatsheet header.topbar button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 420px) {
+  header.topbar h1 {
+    font-size: clamp(1.55rem, 8vw, 1.95rem) !important;
+  }
+
+  .page-longform section.q,
+  .page-longform section.slide,
+  .page-longform .intro,
+  .hero-copy,
+  .hero-stat,
+  .anchors-strip,
+  .closing,
+  ul.modules a,
+  ul.topics a {
+    padding-left: 0.9rem !important;
+    padding-right: 0.9rem !important;
+  }
+
+  nav.toc li a {
+    padding-left: 1rem !important;
+    padding-right: 0.9rem !important;
+  }
+
+  .page-longform section.q::before,
+  .page-longform section.slide::before,
+  .intro::before,
+  .anchors-strip::before,
+  .closing::before {
+    left: 0.95rem;
+    top: 0.95rem;
   }
 }
 
